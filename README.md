@@ -20,8 +20,61 @@ Buyers pay on Stripe, get a receipt with a private access link, and your softwar
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Vendable hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Vendable demo: the storefront and a product page, then the admin overview, products, orders, licence keys and discounts" width="88%"></a>
+  <br><sub>Screen recording (22 s). Click for the full-quality MP4. Browses the public store and a product page, then signs in to the admin for the overview, products, orders, licence keys and discount codes.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Vendable animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-store.png"><img src="docs/assets/01-store.png" alt="Storefront"></a><br><b>Storefront</b><br><sub>A clean public store for your digital products.</sub></td><td width="50%"><a href="docs/assets/02-product-page.png"><img src="docs/assets/02-product-page.png" alt="Product page"></a><br><b>Product page</b><br><sub>Price, compare-at price, features and a discount code field.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-admin-overview.png"><img src="docs/assets/03-admin-overview.png" alt="Admin overview"></a><br><b>Admin overview</b><br><sub>Revenue, orders, customers and top products.</sub></td><td width="50%"><a href="docs/assets/04-products.png"><img src="docs/assets/04-products.png" alt="Products"></a><br><b>Products</b><br><sub>Files, URLs or licence-key products with sales and revenue.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-product-edit.png"><img src="docs/assets/05-product-edit.png" alt="Product editor"></a><br><b>Product editor</b><br><sub>Pricing, delivery, download limits and licence settings.</sub></td><td width="50%"><a href="docs/assets/06-orders.png"><img src="docs/assets/06-orders.png" alt="Orders"></a><br><b>Orders</b><br><sub>Every checkout with status, discount and CSV export.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-licenses.png"><img src="docs/assets/07-licenses.png" alt="Licence keys"></a><br><b>Licence keys</b><br><sub>Issued automatically, with activation seats and revoke.</sub></td><td width="50%"><a href="docs/assets/08-discounts.png"><img src="docs/assets/08-discounts.png" alt="Discount codes"></a><br><b>Discount codes</b><br><sub>Percent or fixed codes with limits and windows.</sub></td></tr>
+</table>
+
+### How it works
+
+A buyer checks out through Stripe; the webhook marks the order paid and issues a one-time download link and, for licensed products, a licence key; refunds revoke access.
+
+```mermaid
+sequenceDiagram
+  participant B as Buyer
+  participant S as Vendable store
+  participant P as Stripe Checkout
+  participant W as Stripe webhook
+  participant D as Postgres
+  B->>S: choose product + discount code
+  S->>P: create checkout session
+  P-->>B: pay
+  P->>W: checkout.session.completed
+  W->>D: order completed, licence key issued
+  W-->>B: receipt email with download link
+  B->>S: /download/token (limit + expiry)
+  Note over W,D: refund event revokes the order and key
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). Stripe is not connected (the admin shows its setup checklist), so no real payment was made; the products, 70 orders and licence keys were seeded with invented data and placeholder files.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Vendable](#why-vendable)
 - [What you get](#what-you-get)
 - [How a purchase works](#how-a-purchase-works)
