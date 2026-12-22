@@ -164,6 +164,8 @@ sequenceDiagram
 
 ## Quick start
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 **Requirements:** Node.js 20 or newer and PostgreSQL 14 or newer (16 recommended). A Stripe account for paid products; free products work without one.
 
 ```bash
